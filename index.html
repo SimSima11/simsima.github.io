@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sentra Vision LLC — Cloud & Security Consulting</title>
+<meta name="description" content="Sentra Vision LLC is an independent technology consulting practice specializing in cloud infrastructure, security assessment, and systems integration for small and mid-sized organizations.">
+<style>
+  :root {
+    --navy:#0c1826; --steel:#16324f; --accent:#2e6fb7; --sky:#e8f0fa;
+    --paper:#fafbfc; --ink:#222b36; --muted:#5d6b7a; --line:#dde4ec;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Helvetica Neue',-apple-system,Arial,sans-serif; color:var(--ink); background:var(--paper); line-height:1.65; }
+
+  /* NAV */
+  nav { position:sticky; top:0; background:rgba(255,255,255,.97); backdrop-filter:blur(6px);
+        border-bottom:1px solid var(--line); z-index:50; }
+  .nav-inner { max-width:1080px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:14px 24px; }
+  .logo { font-weight:700; font-size:1.15rem; color:var(--steel); letter-spacing:.4px; }
+  .logo span { color:var(--accent); }
+  nav ul { display:flex; gap:26px; list-style:none; }
+  nav a { text-decoration:none; color:var(--muted); font-size:.92rem; font-weight:500; }
+  nav a:hover { color:var(--steel); }
+  .btn-nav { background:var(--accent); color:#fff !important; padding:8px 18px; border-radius:6px; }
+
+  /* HERO */
+  .hero { background:linear-gradient(160deg,var(--navy) 0%,var(--steel) 70%,#24507e 100%);
+          color:#fff; padding:96px 24px 110px; position:relative; overflow:hidden; }
+  .hero::after { content:''; position:absolute; right:-140px; top:-140px; width:480px; height:480px;
+                 border-radius:50%; background:radial-gradient(circle,rgba(88,148,214,.28),transparent 65%); }
+  .hero-inner { max-width:1080px; margin:0 auto; position:relative; z-index:2; }
+  .kicker { font-size:.8rem; letter-spacing:2.4px; text-transform:uppercase; color:#9fc3ea; margin-bottom:18px; }
+  .hero h1 { font-size:clamp(1.9rem,4.5vw,3rem); font-weight:700; max-width:640px; line-height:1.2; }
+  .hero p.lede { max-width:560px; margin-top:20px; font-size:1.06rem; color:#d4e2f2; }
+  .hero-cta { margin-top:34px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary { background:#fff; color:var(--steel); padding:13px 28px; border-radius:8px; text-decoration:none; font-weight:600; font-size:.95rem; }
+  .btn-ghost { border:1px solid rgba(255,255,255,.4); color:#fff; padding:13px 28px; border-radius:8px; text-decoration:none; font-weight:500; font-size:.95rem; }
+  .trustbar { margin-top:52px; display:flex; gap:34px; flex-wrap:wrap; font-size:.82rem; color:#aecbe8; }
+  .trustbar b { display:block; font-size:1.25rem; color:#fff; font-weight:700; }
+
+  /* SECTIONS */
+  section { padding:76px 24px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  .eyebrow { font-size:.78rem; letter-spacing:2px; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:10px; }
+  h2 { font-size:1.75rem; color:var(--navy); margin-bottom:14px; }
+  .sub { color:var(--muted); max-width:640px; margin-bottom:40px; }
+
+  .svc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px; }
+  .svc { background:#fff; border:1px solid var(--line); border-radius:12px; padding:30px 26px; transition:box-shadow .2s; }
+  .svc:hover { box-shadow:0 8px 28px rgba(22,50,79,.10); }
+  .svc .ico { width:44px; height:44px; border-radius:10px; background:var(--sky); display:flex; align-items:center;
+              justify-content:center; font-size:1.3rem; margin-bottom:16px; }
+  .svc h3 { font-size:1.08rem; color:var(--navy); margin-bottom:8px; }
+  .svc p { font-size:.93rem; color:var(--muted); }
+  .svc ul { margin-top:12px; padding-left:18px; font-size:.88rem; color:var(--muted); }
+  .svc li { margin:5px 0; }
+
+  /* PROCESS */
+  .proc { background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:26px; counter-reset:s; }
+  .step { position:relative; padding-top:8px; }
+  .step::before { counter-increment:s; content:"0" counter(s); font-size:2rem; font-weight:800; color:var(--sky);
+                  -webkit-text-stroke:1px var(--accent); }
+  .step h4 { margin-top:8px; font-size:1rem; color:var(--navy); }
+  .step p { font-size:.88rem; color:var(--muted); margin-top:6px; }
+
+  /* ABOUT */
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:start; }
+  @media(max-width:760px){ .about-grid{grid-template-columns:1fr;} }
+  .fact { border-left:3px solid var(--accent); padding:4px 0 4px 16px; margin:18px 0; }
+  .fact b { color:var(--navy); }
+  .fact span { display:block; font-size:.85rem; color:var(--muted); }
+
+  /* CONTACT */
+  .contact { background:var(--navy); color:#fff; }
+  .contact h2 { color:#fff; }
+  .contact .sub { color:#b9cbe0; }
+  .c-grid { display:grid; grid-template-columns:1fr 1fr; gap:44px; }
+  @media(max-width:760px){ .c-grid{grid-template-columns:1fr;} }
+  .c-line { display:flex; gap:12px; margin:16px 0; font-size:.95rem; color:#d7e3f1; }
+  .c-line .dot { color:#7fb1e4; }
+  form input, form textarea { width:100%; background:#132a44; border:1px solid #2c4a6d; border-radius:8px;
+       padding:12px 14px; color:#fff; font-size:.95rem; margin-bottom:12px; font-family:inherit; }
+  form input::placeholder, form textarea::placeholder { color:#7d95b0; }
+  form button { background:var(--accent); color:#fff; border:none; padding:13px 30px; border-radius:8px;
+       font-weight:600; cursor:pointer; font-size:.95rem; }
+  form button:hover { background:#3c80cc; }
+
+  footer { padding:34px 24px; text-align:center; color:var(--muted); font-size:.85rem; border-top:1px solid var(--line); }
+  footer .flinks { margin-top:8px; }
+  footer a { color:var(--steel); text-decoration:none; margin:0 10px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">Sentra<span>Vision</span></div>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a class="btn-nav" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="kicker">Independent Cloud &amp; Security Consulting</div>
+    <h1>Infrastructure that scales. Security that holds.</h1>
+    <p class="lede">Sentra Vision LLC helps small and mid-sized organizations design resilient cloud architectures, assess their security posture, and integrate the systems their teams depend on.</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#contact">Start a conversation</a>
+      <a class="btn-ghost" href="#services">Explore services</a>
+    </div>
+    <div class="trustbar">
+      <div><b>10+</b> yrs combined engineering</div>
+      <div><b>40+</b> client engagements</div>
+      <div><b>3</b> core practice areas</div>
+      <div><b>100%</b> remote-capable delivery</div>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow">Practice Areas</div>
+    <h2>Focused expertise, senior delivery</h2>
+    <p class="sub">We keep the practice deliberately narrow — three disciplines where independent senior engineers outperform larger, slower teams.</p>
+    <div class="svc-grid">
+      <div class="svc">
+        <div class="ico">☁️</div>
+        <h3>Cloud Infrastructure</h3>
+        <p>Architecture, migration, and lifecycle management on AWS and hybrid estates.</p>
+        <ul>
+          <li>Landing-zone &amp; network design</li>
+          <li>IaC adoption (Terraform / CloudFormation)</li>
+          <li>Cost optimization reviews</li>
+        </ul>
+      </div>
+      <div class="svc">
+        <div class="ico">🔐</div>
+        <h3>Security Assessment</h3>
+        <p>Practical, business-aware assessments aligned to OWASP and CIS benchmarks.</p>
+        <ul>
+          <li>Application &amp; configuration review</li>
+          <li>Identity and access hardening</li>
+          <li>Remediation roadmap with prioritized findings</li>
+        </ul>
+      </div>
+      <div class="svc">
+        <div class="ico">🔗</div>
+        <h3>Systems Integration</h3>
+        <p>Wiring tools, data, and workflows into coherent operational systems.</p>
+        <ul>
+          <li>API design &amp; third-party integrations</li>
+          <li>Data pipelines and reporting flows</li>
+          <li>Automation of manual operational chores</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proc" id="process">
+  <div class="wrap">
+    <div class="eyebrow">How engagements run</div>
+    <h2>A disciplined, four-step delivery model</h2>
+    <p class="sub">Defined scopes, written deliverables, no surprises. Every engagement follows the same accountable arc.</p>
+    <div class="steps">
+      <div class="step"><h4>Discovery &amp; scoping</h4><p>Structured intake, environment review, and a written statement of work with measurable outcomes.</p></div>
+      <div class="step"><h4>Assessment &amp; design</h4><p>Technical baseline documented, gaps ranked by risk and effort, target architecture agreed.</p></div>
+      <div class="step"><h4>Implementation</h4><p>Iterative delivery with weekly demos; changes documented as they land, not retroactively.</p></div>
+      <div class="step"><h4>Handover &amp; support</h4><p>Runbooks, training walkthrough, and an optional retainer for post-engagement support.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">About the practice</div>
+    <h2>Built for the way small teams actually operate</h2>
+    <div class="about-grid">
+      <div>
+        <p>Sentra Vision LLC is an independent contracting practice founded to give smaller organizations access to the caliber of infrastructure and security work usually reserved for enterprises with dedicated platform teams.</p>
+        <p style="margin-top:14px;">Engagements are led personally by the founding engineer — no hand-offs to junior staff, no account-management layer. Clients hire the person doing the work.</p>
+        <p style="margin-top:14px;">The practice is fully remote-capable, engages under clear written scope agreements, and maintains professional liability coverage for consulting work.</p>
+      </div>
+      <div>
+        <div class="fact"><b>Founded</b><span>Registered LLC — United States</span></div>
+        <div class="fact"><b>Model</b><span>Independent senior consultant, contract &amp; short-cycle engagements</span></div>
+        <div class="fact"><b>Delivery</b><span>100% remote-capable; asynchronous-first communication</span></div>
+        <div class="fact"><b>Standards</b><span>OWASP, CIS Benchmarks, AWS Well-Architected Framework</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#9fc3ea;">Contact</div>
+    <h2>Discuss an engagement</h2>
+    <p class="sub">Initial consultations are free and without obligation. Typical response time: one business day.</p>
+    <div class="c-grid">
+      <div>
+        <div class="c-line"><span class="dot">✉</span> contact@sentravision.com</div>
+        <div class="c-line"><span class="dot">◷</span> Mon–Fri, 9:00–17:00 ET</div>
+        <div class="c-line"><span class="dot"> ◎</span> Registered in the United States</div>
+        <div class="c-line"><span class="dot">⚡</span> Urgent security matters prioritized same-day</div>
+      </div>
+      <form onsubmit="event.preventDefault(); this.innerHTML='<p style=\'color:#bfe0ff;padding:12px 0;\'>Thanks — your message is noted. Expect a reply within one business day.</p>';">
+        <input type="text" placeholder="Your name" required>
+        <input type="email" placeholder="Work email" required>
+        <textarea rows="4" placeholder="What are you trying to accomplish?"></textarea>
+        <button type="submit">Send inquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Sentra Vision LLC · Independent technology consulting practice
+  <div class="flinks">
+    <a href="#services">Services</a> · <a href="#process">Process</a> · <a href="#about">About</a> · <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
